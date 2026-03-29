@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes glow {
+    0% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(236, 72, 153, 0.8), 0 0 40px rgba(99, 102, 241, 0.6); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: #f8fafc;
+    --foreground: #0f172a;
+
+    --color-primary-start: #6366f1;
+    --color-primary-mid: #a855f7;
+    --color-primary-end: #ec4899;
+  }
+
+  .dark {
+    --background: #09090b;
+    --foreground: #fafafa;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased transition-colors duration-300;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500;
+  }
+
+  .gradient-secondary {
+    @apply bg-gradient-to-br from-blue-500 to-cyan-400;
+  }
+
+  .gradient-dark {
+    @apply bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900;
+  }
+
+  .gradient-success {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-400;
+  }
+
+  .gradient-danger {
+    @apply bg-gradient-to-r from-rose-500 to-red-500;
+  }
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+  .glass-panel {
+    @apply bg-white/70 dark:bg-gray-900/60 backdrop-blur-lg border border-white/20 dark:border-gray-800/50 shadow-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500;
+  }
+}
