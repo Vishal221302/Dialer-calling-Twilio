@@ -1,5 +1,5 @@
 # Twilio Calling Dashboard - Frontend
-![Uploading image.png…]()
+<img width="1892" height="910" alt="image" src="https://github.com/user-attachments/assets/74a73ab5-7acb-4a5e-8137-093c3fa50340" />
 
 A modern, gradient-themed dialing and call management dashboard built with React and Vite. This interface connects to the accompanying Node.js/Express backend to authenticate users, manage Twilio WebRTC sessions, handle live calls, playback call recordings, and display analytics.
 
